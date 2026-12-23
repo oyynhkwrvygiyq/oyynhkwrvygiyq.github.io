@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pilipili网站登录_官方入口指南_账号安全与常见问题</title>
+<meta name="description" content="pilipili网站登录官方入口指南，详解账号登录流程、安全验证、常见登录问题排查与多端同步使用说明。">
+<meta name="keywords" content="pilipili网站登录,pilipili登录入口,账号安全,登录帮助">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.pilipili-login.example/">
+<meta property="og:title" content="pilipili网站登录_官方入口指南_账号安全与常见问题">
+<meta property="og:description" content="pilipili网站登录官方入口指南，详解账号登录流程、安全验证与常见问题排查。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#3b5bdb;
+  --brand-deep:#2b3fa8;
+  --brand-soft:#e7ecff;
+  --accent:#f08c2e;
+  --ink:#1b2033;
+  --ink-2:#4a5168;
+  --line:#dde2f0;
+  --bg:#f5f7fd;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(30,45,110,.09);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-deep);text-decoration:none;}
+a:hover{text-decoration:underline;}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
+  outline:3px solid var(--accent);
+  outline-offset:2px;
+  border-radius:6px;
+}
+.wrap{width:92%;max-width:1180px;margin:0 auto;}
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap;}
+.logo{
+  font-size:1.35rem;font-weight:800;letter-spacing:.5px;
+  color:var(--brand-deep);
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo span.dot{
+  width:.65rem;height:.65rem;border-radius:50%;
+  background:var(--accent);display:inline-block;
+}
+.nav-toggle{
+  margin-left:auto;display:none;
+  background:var(--brand-soft);border:1px solid var(--line);
+  border-radius:10px;padding:.45rem .8rem;font-size:.95rem;color:var(--brand-deep);
+  cursor:pointer;font-weight:600;
+}
+.nav{margin-left:auto;}
+.nav ul{display:flex;list-style:none;margin:0;padding:0;gap:.2rem;flex-wrap:wrap;}
+.nav a{
+  display:block;padding:.5rem .85rem;border-radius:10px;
+  color:var(--ink-2);font-weight:600;font-size:.95rem;
+  transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus{background:var(--brand-soft);color:var(--brand-deep);text-decoration:none;}
+.nav a.active{background:var(--brand);color:#fff;}
+/* hero */
+.hero{
+  background:
+    radial-gradient(900px 420px at 88% -10%, #dfe6ff 0%, rgba(223,230,255,0) 60%),
+    linear-gradient(160deg,#ffffff 0%,#eef2ff 100%);
+  border-bottom:1px solid var(--line);
+  padding:3.4rem 0 2.8rem;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;}
+.hero h1{
+  font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.3;margin:.2rem 0 1rem;
+  letter-spacing:.5px;
+}
+.hero h1 em{font-style:normal;color:var(--brand);}
+.hero p.lead{font-size:1.05rem;color:var(--ink-2);margin:0 0 1.5rem;max-width:44rem;}
+.eyebrow{
+  display:inline-block;background:var(--brand-soft);color:var(--brand-deep);
+  font-size:.82rem;font-weight:700;letter-spacing:1px;
+  padding:.3rem .8rem;border-radius:999px;margin-bottom:.6rem;
+}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1.2rem;}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.72rem 1.35rem;border-radius:12px;font-weight:700;font-size:.97rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s;
+  font-family:inherit;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(59,91,219,.28);}
+.btn-primary:hover{background:var(--brand-deep);transform:translateY(-2px);text-decoration:none;}
+.btn-ghost{background:#fff;color:var(--brand-deep);border-color:var(--line);}
+.btn-ghost:hover{border-color:var(--brand);transform:translateY(-2px);text-decoration:none;}
+.hero-stats{display:flex;gap:1.6rem;flex-wrap:wrap;}
+.hero-stats div strong{display:block;font-size:1.4rem;color:var(--brand-deep);}
+.hero-stats div span{font-size:.86rem;color:var(--ink-2);}
+.hero-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:1.3rem;
+}
+.hero-card h2{font-size:1.02rem;margin:0 0 .8rem;color:var(--brand-deep);}
+.hero-card ol{margin:0;padding-left:1.15rem;color:var(--ink-2);font-size:.94rem;}
+.hero-card li{margin-bottom:.5rem;}
+/* sections */
+section{padding:3rem 0;}
+.section-head{max-width:52rem;margin-bottom:1.8rem;}
+.section-head h2{font-size:clamp(1.35rem,2.6vw,1.9rem);margin:.2rem 0 .7rem;}
+.section-head p{color:var(--ink-2);margin:0;}
+/* filter */
+.filter-bar{
+  display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-bottom:1.6rem;
+}
+.search-box{
+  flex:1 1 240px;display:flex;gap:.5rem;
+}
+.search-box input{
+  flex:1 1 auto;padding:.62rem .9rem;border:1px solid var(--line);border-radius:10px;
+  font-size:.95rem;font-family:inherit;background:#fff;color:var(--ink);
+}
+.tags{display:flex;gap:.5rem;flex-wrap:wrap;}
+.tag-btn{
+  padding:.45rem .95rem;border-radius:999px;border:1px solid var(--line);
+  background:#fff;color:var(--ink-2);font-size:.88rem;font-weight:600;cursor:pointer;
+  font-family:inherit;transition:all .2s;
+}
+.tag-btn:hover{border-color:var(--brand);color:var(--brand-deep);}
+.tag-btn.active{background:var(--brand);color:#fff;border-color:var(--brand);}
+.result-note{font-size:.88rem;color:var(--ink-2);margin:0 0 1rem;}
+/* cards */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:0 2px 10px rgba(30,45,110,.05);
+  transition:transform .2s,box-shadow .25s,border-color .2s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c8d2f5;}
+.card .badge{
+  align-self:flex-start;font-size:.76rem;font-weight:700;letter-spacing:.5px;
+  background:var(--brand-soft);color:var(--brand-deep);padding:.18rem .7rem;border-radius:999px;margin-bottom:.7rem;
+}
+.card h3{font-size:1.08rem;margin:0 0 .55rem;line-height:1.45;}
+.card p{font-size:.94rem;color:var(--ink-2);margin:0 0 1rem;}
+.card .card-foot{margin-top:auto;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.32rem .8rem;font-size:.84rem;color:var(--ink-2);cursor:pointer;
+  font-family:inherit;font-weight:600;transition:all .2s;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand-deep);}
+.icon-btn.liked{background:#ffe9e9;border-color:#f3b4b4;color:#c22b2b;}
+.icon-btn.saved{background:#fff5e3;border-color:#f0cf9a;color:#a86200;}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;counter-reset:step;}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.25rem;position:relative;transition:border-color .2s,transform .2s;
+}
+.step:hover{border-color:#c8d2f5;transform:translateY(-3px);}
+.step::before{
+  counter-increment:step;content:counter(step);
+  display:flex;align-items:center;justify-content:center;
+  width:2.1rem;height:2.1rem;border-radius:50%;background:var(--brand);color:#fff;
+  font-weight:800;font-size:.95rem;margin-bottom:.7rem;
+}
+.step h3{font-size:1rem;margin:0 0 .45rem;}
+.step p{font-size:.9rem;color:var(--ink-2);margin:0;}
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;}
+.split img{border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow);}
+.split h3{font-size:1.15rem;margin:.4rem 0 .6rem;}
+.split p{color:var(--ink-2);font-size:.96rem;}
+.split ul{padding-left:1.15rem;color:var(--ink-2);font-size:.95rem;}
+.split li{margin-bottom:.4rem;}
+#content-render{min-height:40px;}
+/* faq */
+.faq-list{display:grid;gap:.75rem;}
+details{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:.2rem 1.1rem;transition:border-color .2s,box-shadow .2s;
+}
+details[open]{border-color:#c8d2f5;box-shadow:var(--shadow);}
+summary{
+  cursor:pointer;font-weight:700;padding:.85rem 0;list-style:none;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:.98rem;
+}
+summary::-webkit-details-marker{display:none;}
+summary::after{
+  content:"+";font-size:1.25rem;color:var(--brand);font-weight:700;line-height:1;
+}
+details[open] summary::after{content:"–";}
+details p{margin:0 0 1rem;color:var(--ink-2);font-size:.94rem;}
+/* table */
+.table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);background:#fff;}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.93rem;}
+caption{text-align:left;padding:.9rem 1.1rem;font-weight:700;color:var(--brand-deep);border-bottom:1px solid var(--line);}
+th,td{padding:.75rem 1.1rem;text-align:left;border-bottom:1px solid var(--line);color:var(--ink-2);}
+th{background:#f2f5ff;color:var(--ink);font-weight:700;}
+tr:last-child td{border-bottom:none;}
+/* stats band */
+.band{
+  background:linear-gradient(135deg,var(--brand-deep),var(--brand));
+  color:#fff;border-radius:var(--radius);padding:2rem;display:grid;
+  grid-template-columns:repeat(4,1fr);gap:1.2rem;text-align:center;
+}
+.band strong{display:block;font-size:1.6rem;letter-spacing:.5px;}
+.band span{font-size:.88rem;opacity:.88;}
+/* tips */
+.tip{
+  background:#fff;border-left:4px solid var(--accent);border-radius:10px;
+  padding:1rem 1.15rem;font-size:.94rem;color:var(--ink-2);
+  box-shadow:0 2px 10px rgba(30,45,110,.05);
+}
+/* footer */
+.site-footer{background:#141a2e;color:#c3c9dd;margin-top:2rem;padding:2.6rem 0 1.4rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:1.8rem;}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .8rem;}
+.site-footer p,.site-footer li{font-size:.9rem;color:#a8b0c9;}
+.site-footer ul{list-style:none;padding:0;margin:0;}
+.site-footer li{margin-bottom:.45rem;}
+.site-footer a{color:#a8b0c9;}
+.site-footer a:hover{color:#fff;}
+.copyright{border-top:1px solid #263052;margin-top:1.8rem;padding-top:1.1rem;font-size:.84rem;color:#8a93b0;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+/* toast & modal */
+#toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,1.2rem);
+  background:#141a2e;color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:200;
+}
+#toast.show{opacity:1;transform:translate(-50%,0);}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(18,23,40,.55);display:none;z-index:150;
+  align-items:center;justify-content:center;padding:1rem;
+}
+.modal-mask.show{display:flex;}
+.modal{
+  background:#fff;border-radius:var(--radius);max-width:460px;width:100%;
+  padding:1.6rem;box-shadow:0 20px 60px rgba(10,15,40,.3);
+}
+.modal h3{margin:0 0 .6rem;font-size:1.1rem;color:var(--brand-deep);}
+.modal p{font-size:.93rem;color:var(--ink-2);margin:0 0 1.2rem;}
+.modal-actions{display:flex;gap:.7rem;justify-content:flex-end;}
+#backtop{
+  position:fixed;right:1.1rem;bottom:1.5rem;z-index:120;
+  width:2.6rem;height:2.6rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 6px 18px rgba(59,91,219,.35);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .2s;
+}
+#backtop.show{opacity:1;pointer-events:auto;}
+#backtop:hover{transform:translateY(-3px);background:var(--brand-deep);}
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem;}
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .steps{grid-template-columns:repeat(2,1fr);}
+  .band{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:repeat(2,1fr);}
+  .split{grid-template-columns:1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex;}
+  .nav{flex-basis:100%;display:none;margin-left:0;}
+  .nav.open{display:block;}
+  .nav ul{flex-direction:column;gap:.15rem;padding:.4rem 0;}
+  .nav a{padding:.65rem .9rem;}
+  .hero{padding:2.4rem 0 2rem;}
+  .grid-3,.grid-2{grid-template-columns:1fr;}
+  .steps{grid-template-columns:1fr;}
+  .band{grid-template-columns:1fr 1fr;padding:1.4rem;}
+  .footer-grid{grid-template-columns:1fr;}
+  .hero-stats{gap:1.1rem;}
+  section{padding:2.2rem 0;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="pilipili网站登录 首页"><span class="dot" aria-hidden="true"></span>pilipili网站登录</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top" class="active">首页</a></li>
+        <li><a href="#entry">登录入口</a></li>
+        <li><a href="#checks">问题排查</a></li>
+        <li><a href="#security">账号安全</a></li>
+        <li><a href="#devices">多端同步</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">官方入口指南 · 2026 年 12 月更新</span>
+        <h1 id="heroTitle">pilipili网站登录：<em>一码通行</em>的官方入口与账号守护</h1>
+        <p class="lead">无论你在手机、平板还是桌面浏览器上访问，pilipili网站登录都可以通过统一入口完成。本页整理了完整的登录流程、验证方式、异常排查路径与账号安全建议，帮助你在几秒钟内顺利进入属于自己的内容空间。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#entry">查看登录入口</a>
+          <a class="btn btn-ghost" href="#checks">登录不上？先看这里</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>3 步</strong><span>完成 pilipili网站登录</span></div>
+          <div><strong>6 类</strong><span>常见异常原因排查</span></div>
+          <div><strong>7×24</strong><span>账号异常自助处理</span></div>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="登录前快速自检">
+        <h2>登录前 30 秒自检</h2>
+        <ol>
+          <li>确认访问的是官方域名，避免仿冒页面。</li>
+          <li>核对浏览器时间与时区，验证码依赖准确时间。</li>
+          <li>手机短信收件箱是否已满或被系统拦截。</li>
+          <li>关闭第三方代理插件后再尝试一次提交。</li>
+          <li>记住密码前，先确认设备属于你本人。</li>
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+  <section id="entry" aria-labelledby="entryTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">登录入口</span>
+        <h2 id="entryTitle">pilipili网站登录的标准流程与四种入口</h2>
+        <p>pilipili网站登录并不复杂，难的是在不同设备、不同网络下找到同一条顺畅的路径。下面四条入口覆盖了绝大多数使用场景，任意一条都可以完成身份验证，结果完全一致。</p>
+      </div>
+
+      <div class="steps">
+        <article class="step">
+          <h3>打开官方页面</h3>
+          <p>在浏览器地址栏输入官方域名，页面会自动识别设备类型并跳转到适配的登录界面，移动端与桌面端布局一致、按钮位置一致。</p>
+        </article>
+        <article class="step">
+          <h3>填写账号信息</h3>
+          <p>输入手机号、邮箱或账号 ID，配合密码或一次性验证码。支持粘贴，也支持密码管理器自动填充，减少手误。</p>
+        </article>
+        <article class="step">
+          <h3>完成安全验证</h3>
+          <p>根据触发策略，系统可能要求滑块验证、短信验证码或二次确认。验证通过后立即进入个人主页，无需重复提交。</p>
+        </article>
+        <article class="step">
+          <h3>选择登录状态</h3>
+          <p>公共设备请勾选“仅本次有效”，私人设备可以开启长期保持登录。选择之后会写入设备标记，下次访问直接识别。</p>
+        </article>
+      </div>
+
+      <div class="split" style="margin-top:2.2rem;">
+        <div>
+          <h3>四种常用 pilipili网站登录方式</h3>
+          <ul>
+            <li><strong>账号密码登录：</strong>最通用的方式，适合记住密码后的一键进入。</li>
+            <li><strong>短信验证码登录：</strong>无需记密码，适合临时设备与忘记密码的场景。</li>
+            <li><strong>扫码登录：</strong>桌面端用手机扫码确认，避免在公共键盘上输入密码。</li>
+            <li><strong>第三方授权登录：</strong>在已完成绑定的前提下，一步完成身份确认。</li>
+          </ul>
+          <p>若同一账号在多个入口同时发起登录请求，系统只保留最近一次有效会话，其余请求会收到提示，这是保护账号的正常机制。</p>
+        </div>
+        <figure style="margin:0;">
+          <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=900&q=70" alt="用户在桌面浏览器上完成pilipili网站登录的界面示意" loading="lazy" width="900" height="600">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="checks" aria-labelledby="checksTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">问题排查</span>
+        <h2 id="checksTitle">登录异常排查手册：按提示快速定位原因</h2>
+        <p>绝大多数 pilipili网站登录失败都有明确提示。你可以用下方筛选框按关键词查找，也可以按标签快速过滤，将提示语与排查建议一一对应。</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-box">
+          <label for="searchInput" class="sr-only" style="position:absolute;left:-9999px;">搜索登录问题</label>
+          <input id="searchInput" type="search" placeholder="输入提示语或问题关键词，例如：验证码、频繁、黑屏" autocomplete="off">
+          <button class="btn btn-ghost" id="clearSearch" type="button">清空</button>
+        </div>
+        <div class="tags" role="group" aria-label="问题分类筛选">
+          <button class="tag-btn active" data-tag="all" type="button">全部</button>
+          <button class="tag-btn" data-tag="验证" type="button">验证类</button>
+          <button class="tag-btn" data-tag="网络" type="button">网络类</button>
+          <button class="tag-btn" data-tag="账号" type="button">账号类</button>
+          <button class="tag-btn" data-tag="设备" type="button">设备类</button>
+        </div>
+      </div>
+      <p class="result-note" id="resultNote">共 6 条排查建议</p>
+
+      <div class="grid-3" id="cardGrid">
+        <article class="card" data-tags="验证">
+          <span class="badge">验证</span>
+          <h3>收不到短信验证码</h3>
+          <p>先检查短信是否被系统归入拦截目录，再确认手机号输入无误。若信号较弱，可等待 60 秒后重新获取，避免频繁点击导致通道限流。</p>
+          <div class="card-foot">
+            <button class="icon-btn like-btn" type="button">👍 有帮助 <b>0</b></button>
+            <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card" data-tags="验证">
+          <span class="badge">验证</span>
+          <h3>滑块验证反复失败</h3>
+          <p>滑块对设备时间敏感。请把系统时间设为自动同步，关闭可能修改时区的插件；使用触屏时按住滑块拖动而非快速点击。</p>
+          <div class="card-foot">
+            <button class="icon-btn like-btn" type="button">👍 有帮助 <b>0</b></button>
+            <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card" data-tags="网络">
+          <span class="badge">网络</span>
+          <h3>页面加载到一半卡住</h3>
+          <p>通常是脚本资源未加载完成。刷新一次仍无效时，切换 Wi‑Fi 与移动数据，并清理浏览器缓存后重新进入登录页。</p>
+          <div class="card-foot">
+            <button class="icon-btn like-btn" type="button">👍 有帮助 <b>0</b></button>
+            <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card" data-tags="账号">
+          <span class="badge">账号</span>
+          <h3>提示账号或密码错误</h3>
+          <p>区分大小写与全角半角，确认输入法处于英文状态。连续失败次数过多会触发冷却，建议先使用短信验证码登录，再在设置中重设密码。</p>
+          <div class="card-foot">
+            <button class="icon-btn like-btn" type="button">👍 有帮助 <b>0</b></button>
+            <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card" data-tags="账号">
+          <span class="badge">账号</span>
+          <h3>提示登录环境异常</h3>
+          <p>多次在不同城市或频繁切换网络时会出现该提示。请在常用设备上完成一次验证，系统会重新信任该环境，后续登录将恢复顺畅。</p>
+          <div class="card-foot">
+            <button class="icon-btn like-btn" type="button">👍 有帮助 <b>0</b></button>
+            <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card" data-tags="设备">
+          <span class="badge">设备</span>
+          <h3>换手机后需要重新验证</h3>
+          <p>新设备默认不被信任。登录时按提示完成短信或扫码确认即可，验证通过后原有设备会话不会自动失效，可在安全中心手动下线。</p>
+          <div class="card-foot">
+            <button class="icon-btn like-btn" type="button">👍 有帮助 <b>0</b></button>
+            <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="grid-2" style="margin-top:2rem;">
+        <div class="tip"><strong>关于浏览器兼容：</strong>建议使用近两年内更新的主流浏览器内核。过旧的浏览器可能无法完成 pilipili网站登录中的脚本验证，表现为按钮无响应或页面空白。</div>
+        <div class="tip"><strong>关于无痕模式：</strong>无痕窗口不保存登录状态，关闭后需要重新验证。若长期在此模式下反复登录，容易触发风险校验。</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="security" aria-labelledby="securityTitle" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">账号安全</span>
+        <h2 id="securityTitle">让每一次 pilipili网站登录都更可信</h2>
+        <p>登录只是入口，账号安全是持续过程。下面这份建议清单按优先级排列，完成前三项即可显著降低被盗用的概率。</p>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <h3>一、把密码交给工具，而不是记忆</h3>
+          <p>使用密码管理器生成 16 位以上的随机密码，并为每个站点单独设置。这样即使某个站点的数据出现风险，也不会波及到你在其他平台的账号。pilipli 风格的弱密码（例如生日、姓名拼音加简单数字）是攻击者最先尝试的组合。</p>
+          <h3>二、开启登录提醒</h3>
+          <p>在安全设置中打开异地登录提醒。当系统检测到新设备或新地域的 pilipili网站登录请求时，会向绑定邮箱或手机发送通知。收到陌生提醒时，第一时间修改密码并下线所有会话。</p>
+          <h3>三、定期检查已授权设备</h3>
+          <p>很多人会忘记多年前登录过的旧设备。建议每季度清理一次设备列表，只保留当前在用的手机、平板与电脑。</p>
+        </div>
+        <div>
+          <h3>四、谨慎对待“帮忙登录”的请求</h3>
+          <p>任何以“帮你查数据”“借一下账号”为理由索要验证码的行为都应拒绝。验证码等同于一次性钥匙，一旦转发，对方即可在你的账号下完成 pilipili网站登录并查看个人资料。</p>
+          <h3>五、注意仿冒页面的细节</h3>
+          <p>仿冒页面常在域名上做文章，例如多一个连字符、把字母换成形近字符。收藏夹长期保存的官方入口页面最可靠，也能减少误入仿冒页的机会。</p>
+          <h3>六、发现异常后的处理顺序</h3>
+          <p>建议按“修改密码 → 下线全部设备 → 检查绑定信息 → 查看近期操作记录”的顺序处理，整个过程通常不超过五分钟。</p>
+        </div>
+      </div>
+
+      <div class="band" style="margin-top:2.2rem;">
+        <div><strong>16+</strong><span>推荐密码长度</span></div>
+        <div><strong>每季度</strong><span>设备列表清理频率</span></div>
+        <div><strong>即时</strong><span>异地登录提醒</span></div>
+        <div><strong>一步</strong><span>全部会话下线</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="devices" aria-labelledby="devicesTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">多端同步</span>
+        <h2 id="devicesTitle">手机、平板与电脑：登录状态如何保持一致</h2>
+        <p>pilipili网站登录完成后，浏览记录、收藏与偏好设置会在设备之间同步。理解同步机制，可以避免“手机上收藏了、电脑上找不到”的困扰。</p>
+      </div>
+
+      <div class="split">
+        <figure style="margin:0;">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=70" alt="手机与笔记本电脑同时保持pilipili网站登录状态的多端同步场景" loading="lazy" width="900" height="600">
+        </figure>
+        <div>
+          <h3>同步的三个关键点</h3>
+          <p><strong>会话独立：</strong>每个设备都有独立的登录会话。你在一台设备上修改密码，其他设备的会话会立即失效，需要重新完成 pilipili网站登录。</p>
+          <p><strong>数据延迟：</strong>收藏与浏览记录通常在一分钟内同步完成。网络波动时可能略有延迟，下拉刷新即可获取最新状态。</p>
+          <p><strong>离线缓存：</strong>已登录设备在断网状态下仍能查看部分缓存内容，重新联网后会自动补传本地变更。</p>
+          <h3>多设备使用的建议</h3>
+          <ul>
+            <li>主力设备开启长期保持登录，公共设备选择仅本次有效。</li>
+            <li>更换手机前先在旧设备解除授权，避免资源占用。</li>
+            <li>若发现列表中出现不认识的设备，立即下线并修改密码。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top:2rem;">
+        <div class="table-wrap">
+          <table>
+            <caption>不同设备上的 pilipili网站登录体验对照</caption>
+            <thead>
+              <tr>
+                <th scope="col">设备类型</th>
+                <th scope="col">推荐方式</th>
+                <th scope="col">验证强度</th>
+                <th scope="col">会话有效期</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>智能手机</td>
+                <td>账号密码 / 短信验证码</td>
+                <td>中高</td>
+                <td>长期，可随时下线</td>
+              </tr>
+              <tr>
+                <td>平板电脑</td>
+                <td>账号密码 / 扫码</td>
+                <td>中高</td>
+                <td>长期</td>
+              </tr>
+              <tr>
+                <td>桌面浏览器</td>
+                <td>扫码 / 账号密码</td>
+                <td>高</td>
+                <td>按勾选项决定</td>
+              </tr>
+              <tr>
+                <td>公共设备</td>
+                <td>短信验证码</td>
+                <td>最高</td>
+                <td>仅本次有效</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle" style="background:#fff;border-top:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">常见问答</span>
+        <h2 id="faqTitle">关于 pilipili网站登录的高频疑问</h2>
+        <p>以下问题按被询问次数排列，点击标题即可展开答案。</p>
+      </div>
+
+      <div class="faq-list">
+        <details open>
+          <summary>忘记密码后还能完成 pilipili网站登录吗？</summary>
+          <p>可以。在登录页选择“忘记密码”，通过绑定的手机号或邮箱接收验证码，设置新密码后立即返回登录页完成验证即可。新密码建议与旧密码完全不同。</p>
+        </details>
+        <details>
+          <summary>一个账号可以同时在几台设备上登录？</summary>
+          <p>常见情况下同一账号可同时保持多台设备在线，但高敏感操作（如修改绑定信息）会要求重新验证身份。若检测到异常，系统会自动限制并发会话数量。</p>
+        </details>
+        <details>
+          <summary>为什么登录后很快又被要求重新验证？</summary>
+          <p>多由浏览器 Cookie 被清理、使用了无痕模式或网络环境频繁变化导致。请确认浏览器允许本站点存储数据，并尽量在固定网络下使用。</p>
+        </details>
+        <details>
+          <summary>换号码了怎么登录原来的账号？</summary>
+          <p>若更换的是绑定手机号，请先补齐邮箱绑定，再通过安全中心提交号码变更申请。变更完成前，仍可用原号码接收验证码完成 pilipili网站登录。</p>
+        </details>
+        <details>
+          <summary>登录时提示“请求过于频繁”怎么办？</summary>
+          <p>这是保护机制在起作用。停止连续点击，等待 5 至 10 分钟后重试。若使用公共网络，多人共享同一出口地址也可能触发该提示，切换网络可缓解。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ctaTitle" style="background:#eef2ff;border-top:1px solid var(--line);">
+    <div class="wrap" style="text-align:center;">
+      <h2 id="ctaTitle" style="margin-top:0;">准备好了？开始你的 pilipili网站登录</h2>
+      <p style="color:#4a5168;max-width:44rem;margin:0 auto 1.6rem;">访问官方入口，按照页面提示完成三步验证。遇到任何提示，先回到本页的排查手册对照，多数问题都能在一分钟内解决。</p>
+      <div style="display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="#entry">前往登录入口说明</a>
+        <button class="btn btn-ghost" type="button" id="shareBtn">复制本页链接</button>
+        <button class="btn btn-ghost" type="button" id="reportBtn">反馈登录问题</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>pilipili网站登录</h3>
+        <p>面向用户的登录与账号安全指南页面，持续更新入口说明、验证方式与常见问题排查路径，帮助用户顺畅完成 pilipili网站登录。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#entry">登录入口流程</a></li>
+          <li><a href="#checks">异常排查手册</a></li>
+          <li><a href="#security">账号安全建议</a></li>
+          <li><a href="#devices">多端同步说明</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>帮助主题</h3>
+        <ul>
+          <li><a href="#faq">忘记密码</a></li>
+          <li><a href="#faq">多设备会话</a></li>
+          <li><a href="#checks">验证码收不到</a></li>
+          <li><a href="#security">异常登录处理</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>温馨提示</h3>
+        <p>请始终通过官方地址访问，切勿将短信验证码转发给任何人。本页内容用于说明 pilipili网站登录的常规操作方式，不提供任何账号代登录服务。</p>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 pilipili网站登录指南 · 内容更新时间 2026 年 12 月 3 日</span>
+      <span>页面内容仅供操作参考</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">反馈登录问题</h3>
+    <p id="modalText">请描述你遇到的 pilipili网站登录提示语与使用设备，我们会在 1 个工作日内整理成新的排查条目。</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" type="button" id="modalClose">关闭</button>
+      <button class="btn btn-primary" type="button" id="modalSubmit">提交反馈</button>
+    </div>
+  </div>
+</div>
+
+<button id="backtop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(mainNav.querySelectorAll('a[href^="#"]'));
+  var sections = navLinks.map(function(a){
+    var id = a.getAttribute('href').slice(1);
+    return document.getElementById(id);
+  }).filter(Boolean);
+  function syncActive(){
+    var pos = window.scrollY + 120;
+    var current = sections[0];
+    sections.forEach(function(s){ if(s.offsetTop <= pos){ current = s; } });
+    navLinks.forEach(function(a){
+      a.classList.toggle('active', current && a.getAttribute('href') === '#' + current.id);
+    });
+  }
+  window.addEventListener('scroll', syncActive, {passive:true});
+  syncActive();
+
+  /* 筛选 + 搜索 */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var tagBtns = Array.prototype.slice.call(document.querySelectorAll('.tag-btn'));
+  var searchInput = document.getElementById('searchInput');
+  var clearSearch = document.getElementById('clearSearch');
+  var resultNote = document.getElementById('resultNote');
+  var activeTag = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tags = card.getAttribute('data-tags') || '';
+      var text = (card.querySelector('h3').textContent + ' ' + card.querySelector('p').textContent).toLowerCase();
+      var tagOk = (activeTag === 'all') || tags.indexOf(activeTag) !== -1;
+      var qOk = !q || text.indexOf(q) !== -1;
+      var visible = tagOk && qOk;
+      card.style.display = visible ? '' : 'none';
+      if(visible) shown++;
+    });
+    resultNote.textContent = shown === 0
+      ? '没有匹配的排查建议，试试其他关键词或切换分类。'
+      : '共 ' + shown + ' 条排查建议';
+  }
+  tagBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      tagBtns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      activeTag = btn.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+  clearSearch.addEventListener('click', function(){
+    searchInput.value = '';
+    applyFilter();
+    searchInput.focus();
+  });
+
+  /* 点赞 + 收藏 */
+  document.getElementById('cardGrid').addEventListener('click', function(e){
+    var like = e.target.closest('.like-btn');
+    if(like){
+      var num = like.querySelector('b');
+      var on = like.classList.toggle('liked');
+      var cur = parseInt(num.textContent, 10) || 0;
+      num.textContent = on ? (cur + 1) : Math.max(0, cur - 1);
+      showToast(on ? '已标记为有帮助，感谢反馈' : '已取消标记');
+      return;
+    }
+    var save = e.target.closest('.save-btn');
+    if(save){
+      var saved = save.classList.toggle('saved');
+      save.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已收藏这条排查建议' : '已取消收藏');
+    }
+  });
+
+  /* 复制链接 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制到剪贴板');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    }else{
+      showToast('当前浏览器不支持一键复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* 反馈弹窗 */
+  var modalMask = document.getElementById('modalMask');
+  var modalText = document.getElementById('modalText');
+  var lastFocus = null;
+  function openModal(){
+    lastFocus = document.activeElement;
+    modalMask.classList.add('show');
+    document.getElementById('modalClose').focus();
+  }
+  function closeModal(){
+    modalMask.classList.remove('show');
+    if(lastFocus) lastFocus.focus();
+  }
+  document.getElementById('reportBtn').addEventListener('click', openModal);
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modalMask.addEventListener('click', function(e){ if(e.target === modalMask) closeModal(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modalMask.classList.contains('show')) closeModal();
+  });
+  document.getElementById('modalSubmit').addEventListener('click', function(){
+    modalText.textContent = '反馈已提交。感谢你的耐心描述，相关排查条目会在下一次更新中补充。';
+    document.getElementById('modalSubmit').textContent = '已提交';
+    document.getElementById('modalSubmit').disabled = true;
+    showToast('反馈提交成功');
+  });
+
+  /* 回到顶部 */
+  var backtop = document.getElementById('backtop');
+  window.addEventListener('scroll', function(){
+    backtop.classList.toggle('show', window.scrollY > 520);
+  }, {passive:true});
+  backtop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* FAQ 互斥展开（可选优化，保留可同时展开） */
+  document.querySelectorAll('.faq-list details').forEach(function(d){
+    d.addEventListener('toggle', function(){
+      if(d.open){ showToast('已展开该问题的说明'); }
+    });
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"https://www.pilipili-login.example/#website",
+      "name":"pilipili网站登录",
+      "alternateName":"pilipili网站登录官方入口指南",
+      "url":"https://www.pilipili-login.example/",
+      "description":"pilipili网站登录官方入口指南，详解账号登录流程、安全验证、常见登录问题排查与多端同步使用说明。",
+      "inLanguage":"zh-CN",
+      "dateModified":"2026-12-03"
+    },
+    {
+      "@type":"Brand",
+      "@id":"https://www.pilipili-login.example/#brand",
+      "name":"pilipili网站登录",
+      "description":"提供 pilipili网站登录入口说明、账号安全建议与常见问题排查的中文指南品牌。",
+      "url":"https://www.pilipili-login.example/"
+    },
+    {
+      "@type":"FAQPage",
+      "@id":"https://www.pilipili-login.example/#faq",
+      "mainEntity":[
+        {
+          "@type":"Question",
+          "name":"忘记密码后还能完成 pilipili网站登录吗？",
+          "acceptedAnswer":{"@type":"Answer","text":"可以。在登录页选择忘记密码，通过绑定的手机号或邮箱接收验证码，设置新密码后返回登录页完成验证即可。"}
+        },
+        {
+          "@type":"Question",
+          "name":"一个账号可以同时在几台设备上登录？",
+          "acceptedAnswer":{"@type":"Answer","text":"同一账号可同时保持多台设备在线，高敏感操作会要求重新验证身份，异常时系统会自动限制并发会话数量。"}
+        },
+        {
+          "@type":"Question",
+          "name":"为什么登录后很快又被要求重新验证？",
+          "acceptedAnswer":{"@type":"Answer","text":"多由浏览器 Cookie 被清理、使用无痕模式或网络环境频繁变化导致，请确认浏览器允许本站点存储数据。"}
+        },
+        {
+          "@type":"Question",
+          "name":"登录时提示请求过于频繁怎么办？",
+          "acceptedAnswer":{"@type":"Answer","text":"这是保护机制在起作用，停止连续点击并等待 5 至 10 分钟后重试，公共网络共享出口地址也可能触发该提示。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
